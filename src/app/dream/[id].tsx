@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Platform, Pressable, Text, View } from 'react-native';
 
 import DreamForm from '@/components/DreamForm';
+import { StarField } from '@/components/StarField';
 import { Radius } from '@/constants/theme';
 import { deleteDream, dreamToInput, getDream, updateDream } from '@/data/dream-repository';
 import { useTheme } from '@/hooks/use-theme';
@@ -84,6 +85,7 @@ export default function EditDreamScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.background }}>
+      <StarField />
       <DreamForm
         initialValue={dreamToInput(dream)}
         submitLabel="Enregistrer les modifications"

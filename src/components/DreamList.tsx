@@ -84,7 +84,7 @@ function DreamCard({ dream, onPress }: { dream: Dream; onPress?: () => void }) {
 
       {dream.location ? (
         <Text style={[styles.meta, { color: theme.textSecondary }]} numberOfLines={1}>
-          📍 {dream.location}
+          Lieu : {dream.location}
         </Text>
       ) : null}
 
@@ -123,7 +123,6 @@ export default function DreamList({
       contentContainerStyle={styles.content}
       ListEmptyComponent={
         <View style={styles.empty}>
-          <Text style={styles.emptyIcon}>🌙</Text>
           <Text style={[styles.emptyTitle, { color: theme.text }]}>{emptyTitle}</Text>
           <Text style={[styles.emptyHint, { color: theme.textSecondary }]}>{emptyHint}</Text>
         </View>
@@ -154,8 +153,7 @@ const styles = StyleSheet.create({
   tagText: { fontSize: 12 },
   dots: { flexDirection: 'row', gap: 3 },
   dot: { width: 7, height: 7, borderRadius: 4 },
-  empty: { alignItems: 'center', paddingTop: 48, paddingHorizontal: 24, gap: 6 },
-  emptyIcon: { fontSize: 44 },
+  empty: { alignItems: 'center', paddingTop: 64, paddingHorizontal: 24, gap: 6 },
   emptyTitle: { fontSize: 18, fontWeight: '600' },
   emptyHint: { fontSize: 14, textAlign: 'center' },
 });

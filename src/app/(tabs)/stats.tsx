@@ -59,7 +59,6 @@ export default function StatsScreen() {
     return (
       <Screen title="Statistiques">
         <View style={styles.empty}>
-          <Text style={styles.emptyIcon}>📊</Text>
           <Text style={[styles.emptyTitle, { color: theme.text }]}>Pas encore de statistiques</Text>
           <Text style={[styles.message, { color: theme.textSecondary }]}>
             Elles apparaîtront dès ton premier rêve.
@@ -133,7 +132,6 @@ const styles = StyleSheet.create({
   tileValue: { fontSize: 26, fontWeight: '700' },
   tileLabel: { fontSize: 12, textAlign: 'center' },
   empty: { alignItems: 'center', paddingTop: 64, paddingHorizontal: 24, gap: 6 },
-  emptyIcon: { fontSize: 44 },
   emptyTitle: { fontSize: 18, fontWeight: '600' },
   message: { fontSize: 14, textAlign: 'center', padding: 16 },
 });

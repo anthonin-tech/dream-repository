@@ -47,7 +47,7 @@ export default function DreamFilters({ value, onChange, tags }: Props) {
         <TextInput
           value={query}
           onChangeText={(text) => onChange({ ...value, query: text })}
-          placeholder="🔍  Rechercher : mot-clé, lieu, personnage, tag…"
+          placeholder="Rechercher : mot-clé, lieu, personnage, tag…"
           accessibilityLabel="Rechercher"
           autoCapitalize="none"
           style={{ width: '100%' }}

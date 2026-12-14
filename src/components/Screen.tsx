@@ -8,6 +8,7 @@ import type { ReactNode } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { StarField } from '@/components/StarField';
 import { useTheme } from '@/hooks/use-theme';
 
 type Props = {
@@ -29,6 +30,7 @@ export function Screen({ children, title, subtitle }: Props) {
         backgroundColor: theme.background,
         paddingTop: Platform.OS === 'web' ? 72 : 0,
       }}>
+      <StarField />
       {title ? (
         <View style={styles.header}>
           <Text accessibilityRole="header" style={[styles.title, { color: theme.text }]}>
