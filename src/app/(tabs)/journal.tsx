@@ -42,11 +42,18 @@ export default function JournalScreen() {
     }, [load]),
   );
 
+  const hasFilters = Boolean(filters.query || filters.type || filters.tone || filters.tagId);
+  const subtitle = hasFilters
+    ? `${dreams.length} résultat${dreams.length > 1 ? 's' : ''}`
+    : `${dreams.length} rêve${dreams.length > 1 ? 's' : ''} noté${dreams.length > 1 ? 's' : ''}`;
+
   return (
-    <Screen>
+    <Screen title="Mon journal" subtitle={subtitle}>
       <DreamFilters value={filters} onChange={setFilters} tags={tags} />
       <DreamList
         dreams={dreams}
+        emptyTitle={hasFilters ? 'Aucun rêve ne correspond' : undefined}
+        emptyHint={hasFilters ? 'Essaie d’autres mots-clés ou retire un filtre.' : undefined}
         onPressDream={(dream) => router.push({ pathname: '/dream/[id]', params: { id: dream.id } })}
         refreshing={refreshing}
         onRefresh={async () => {

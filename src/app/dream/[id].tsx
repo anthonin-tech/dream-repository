@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Platform, Pressable, Text, View } from 'react-native';
 
 import DreamForm from '@/components/DreamForm';
+import { Radius } from '@/constants/theme';
 import { deleteDream, dreamToInput, getDream, updateDream } from '@/data/dream-repository';
 import { useTheme } from '@/hooks/use-theme';
 import type { Dream } from '@/types/dream';
@@ -96,11 +97,14 @@ export default function EditDreamScreen() {
         accessibilityRole="button"
         accessibilityLabel="Supprimer le rêve"
         style={({ pressed }) => ({
-          margin: 16,
+          marginHorizontal: 16,
+          marginBottom: 16,
           padding: 14,
-          borderRadius: 12,
+          borderRadius: Radius.md,
+          borderWidth: 1,
+          borderColor: theme.error,
           alignItems: 'center',
-          backgroundColor: pressed ? theme.backgroundSelected : theme.backgroundElement,
+          opacity: pressed ? 0.6 : 1,
         })}>
         <Text style={{ color: theme.error, fontSize: 16, fontWeight: '600' }}>
           Supprimer ce rêve

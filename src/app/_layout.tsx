@@ -6,15 +6,31 @@ import { SQLiteProvider } from 'expo-sqlite';
 import { useColorScheme } from 'react-native';
 
 import { DATABASE_NAME, migrateDatabase } from '@/data/database';
+import { useTheme } from '@/hooks/use-theme';
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+  const colors = useTheme();
+
+  // Thème de navigation (en-têtes, fonds) aux couleurs de l'application
+  const base = colorScheme === 'dark' ? DarkTheme : DefaultTheme;
+  const navigationTheme = {
+    ...base,
+    colors: {
+      ...base.colors,
+      primary: colors.primary,
+      background: colors.background,
+      card: colors.card,
+      text: colors.text,
+      border: colors.border,
+    },
+  };
 
   return (
     // SQLiteProvider ouvre la base et exécute les migrations avant d'afficher l'app.
     // Chaque écran récupère ensuite la base avec useSQLiteContext().
     <SQLiteProvider databaseName={DATABASE_NAME} onInit={migrateDatabase}>
-      <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+      <ThemeProvider value={navigationTheme}>
         <Stack>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="dream/[id]" options={{ title: 'Modifier le rêve' }} />

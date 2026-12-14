@@ -11,7 +11,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 export default function NewDreamScreen() {
   const db = useSQLiteContext()
   return (
-    <Screen>
+    <Screen title="Nouveau rêve" subtitle="Note-le avant qu’il ne s’efface">
       <DreamForm
         onSubmit={async (input) => {
           await createDream(db, input);

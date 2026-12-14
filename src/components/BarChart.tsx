@@ -4,6 +4,8 @@
 
 import { StyleSheet, Text, View } from 'react-native';
 
+import { Section } from '@/components/Section';
+import { Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 export type Bar = {
@@ -11,35 +13,45 @@ export type Bar = {
   value: number;
   /** Texte affiché à droite de la barre ; par défaut, la valeur. */
   display?: string;
+  /** Couleur de la barre ; par défaut, la couleur d'accent. */
+  color?: string;
 };
 
 type Props = {
   title: string;
+  hint?: string;
   bars: Bar[];
   /** Valeur qui correspond à une barre pleine ; par défaut, la plus grande valeur. */
   max?: number;
 };
 
-export default function BarChart({ title, bars, max }: Props) {
+export default function BarChart({ title, hint, bars, max }: Props) {
   const theme = useTheme();
   const top = max ?? Math.max(1, ...bars.map((bar) => bar.value));
 
   return (
-    <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
-      <Text style={[styles.title, { color: theme.text }]}>{title}</Text>
+    <Section title={title} hint={hint}>
       {bars.length === 0 ? (
         <Text style={{ color: theme.textSecondary }}>Pas encore de données.</Text>
       ) : (
         bars.map((bar) => (
-          <View key={bar.label} style={styles.row}>
+          <View
+            key={bar.label}
+            accessible
+            accessibilityLabel={`${bar.label} : ${bar.display ?? bar.value}`}
+            style={styles.row}>
             <Text style={[styles.label, { color: theme.text }]} numberOfLines={1}>
               {bar.label}
             </Text>
-            <View style={[styles.track, { backgroundColor: theme.backgroundSelected }]}>
+            <View style={[styles.track, { backgroundColor: theme.backgroundElement }]}>
               <View
                 style={[
                   styles.fill,
-                  { backgroundColor: theme.text, width: `${(bar.value / top) * 100}%` },
+                  {
+                    backgroundColor: bar.color ?? theme.primary,
+                    // Une barre non vide reste visible même quand elle est très courte
+                    width: `${Math.max(bar.value > 0 ? 4 : 0, (bar.value / top) * 100)}%`,
+                  },
                 ]}
               />
             </View>
@@ -49,16 +61,14 @@ export default function BarChart({ title, bars, max }: Props) {
           </View>
         ))
       )}
-    </View>
+    </Section>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { padding: 16, borderRadius: 12, gap: 10 },
-  title: { fontSize: 16, fontWeight: '600' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  label: { width: 90, fontSize: 14 },
-  track: { flex: 1, height: 12, borderRadius: 6, overflow: 'hidden' },
-  fill: { height: '100%', borderRadius: 6 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  label: { width: 92, fontSize: 14 },
+  track: { flex: 1, height: 12, borderRadius: Radius.pill, overflow: 'hidden' },
+  fill: { height: '100%', borderRadius: Radius.pill },
   value: { width: 44, fontSize: 14, textAlign: 'right' },
 });

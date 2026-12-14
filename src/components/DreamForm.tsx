@@ -4,7 +4,6 @@
 // Réutilisable : création (valeurs vides) et modification (valeurs initiales).
 
 import {
-  Button,
   Column,
   Host,
   Picker,
@@ -15,9 +14,11 @@ import {
   useNativeState,
 } from '@expo/ui';
 import { useState } from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text as RNText } from 'react-native';
 
 import { DateField } from '@/components/DateField';
+import { Section } from '@/components/Section';
+import { Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { splitList } from '@/lib/text';
 import {
@@ -103,87 +104,110 @@ export default function DreamForm({
 
   return (
     <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-      <Host matchContents={{ vertical: true }} colorScheme={theme.scheme} style={{ width: '100%' }}>
-        <Column spacing={12} style={{ width: '100%' }}>
-          <Text textStyle={{ fontWeight: 'bold' }}>Récit</Text>
+      {/* 1. Le récit et sa date */}
+      <Section title="Ton rêve" hint="Écris-le tant qu’il est frais : lieux, images, sensations.">
+        <Host matchContents={{ vertical: true }} colorScheme={theme.scheme} style={{ width: '100%' }}>
           <TextInput
             value={text}
             placeholder="Je me trouvais dans…"
             accessibilityLabel="Récit du rêve"
             multiline
-            numberOfLines={5}
+            numberOfLines={6}
             style={{ width: '100%' }}
           />
-        </Column>
-      </Host>
+        </Host>
+        {/* Le sélecteur de date gère son propre Host (voir DateField.tsx). */}
+        <DateField value={dreamDate} onChange={setDreamDate} />
+      </Section>
 
-      {/* Le sélecteur de date gère son propre Host (voir DateField.tsx). */}
-      <DateField value={dreamDate} onChange={setDreamDate} />
+      {/* 2. Le ressenti */}
+      <Section title="Ressenti">
+        <Host matchContents={{ vertical: true }} colorScheme={theme.scheme} style={{ width: '100%' }}>
+          <Column spacing={16} style={{ width: '100%' }}>
+            <Row alignment="center" spacing={12}>
+              <Text>Type</Text>
+              <Picker selectedValue={type} onValueChange={setType} accessibilityLabel="Type de rêve">
+                {DREAM_TYPES.map((value) => (
+                  <Picker.Item key={value} label={DREAM_TYPE_LABELS[value]} value={value} />
+                ))}
+              </Picker>
+            </Row>
 
-      <Host matchContents={{ vertical: true }} colorScheme={theme.scheme} style={{ width: '100%' }}>
-        <Column spacing={16} style={{ width: '100%' }}>
-          <Row alignment="center" spacing={12}>
-            <Text>Type</Text>
-            <Picker selectedValue={type} onValueChange={setType} accessibilityLabel="Type de rêve">
-              {DREAM_TYPES.map((value) => (
-                <Picker.Item key={value} label={DREAM_TYPE_LABELS[value]} value={value} />
-              ))}
-            </Picker>
-          </Row>
+            <Row alignment="center" spacing={12}>
+              <Text>Tonalité</Text>
+              <Picker selectedValue={tone} onValueChange={setTone} accessibilityLabel="Tonalité">
+                {TONES.map((value) => (
+                  <Picker.Item key={value} label={TONE_LABELS[value]} value={value} />
+                ))}
+              </Picker>
+            </Row>
 
-          <Row alignment="center" spacing={12}>
-            <Text>Tonalité</Text>
-            <Picker selectedValue={tone} onValueChange={setTone} accessibilityLabel="Tonalité">
-              {TONES.map((value) => (
-                <Picker.Item key={value} label={TONE_LABELS[value]} value={value} />
-              ))}
-            </Picker>
-          </Row>
+            <Column spacing={4}>
+              <Text>{`Clarté : ${clarity} / 5`}</Text>
+              <Slider
+                value={clarity}
+                min={1}
+                max={5}
+                step={1}
+                onValueChange={(value) => setClarity(Math.round(value))}
+              />
+            </Column>
+          </Column>
+        </Host>
+      </Section>
 
-          <Column spacing={4}>
-            <Text>{`Clarté : ${clarity} / 5`}</Text>
-            <Slider
-              value={clarity}
-              min={1}
-              max={5}
-              step={1}
-              onValueChange={(value) => setClarity(Math.round(value))}
+      {/* 3. Les détails qui servent à retrouver le rêve */}
+      <Section title="Détails" hint="Les tags permettent de retrouver ce rêve et de repérer des motifs.">
+        <Host matchContents={{ vertical: true }} colorScheme={theme.scheme} style={{ width: '100%' }}>
+          <Column spacing={12} style={{ width: '100%' }}>
+            <TextInput
+              value={characters}
+              placeholder="Personnages (séparés par des virgules)"
+              accessibilityLabel="Personnages"
+              style={{ width: '100%' }}
+            />
+            <TextInput
+              value={location}
+              placeholder="Lieu du rêve (facultatif)"
+              accessibilityLabel="Lieu"
+              style={{ width: '100%' }}
+            />
+            <TextInput
+              value={tags}
+              placeholder="Tags : vol, océan, école… (au moins 2)"
+              accessibilityLabel="Tags"
+              autoCapitalize="none"
+              style={{ width: '100%' }}
             />
           </Column>
+        </Host>
+      </Section>
 
-          <TextInput
-            value={characters}
-            placeholder="Personnages (séparés par des virgules)"
-            accessibilityLabel="Personnages"
-            style={{ width: '100%' }}
-          />
-          <TextInput
-            value={location}
-            placeholder="Lieu du rêve (facultatif)"
-            accessibilityLabel="Lieu"
-            style={{ width: '100%' }}
-          />
-          <TextInput
-            value={tags}
-            placeholder="Tags : vol, océan, école… (au moins 2)"
-            accessibilityLabel="Tags"
-            autoCapitalize="none"
-            style={{ width: '100%' }}
-          />
+      {error ? (
+        <RNText accessibilityRole="alert" style={[styles.error, { color: theme.error }]}>
+          {error}
+        </RNText>
+      ) : null}
 
-          {error ? <Text textStyle={{ color: theme.error }}>{error}</Text> : null}
-
-          <Button
-            label={saving ? 'Enregistrement…' : submitLabel}
-            onPress={handleSubmit}
-            disabled={saving}
-          />
-        </Column>
-      </Host>
+      <Pressable
+        onPress={handleSubmit}
+        disabled={saving}
+        accessibilityRole="button"
+        style={({ pressed }) => [
+          styles.submit,
+          { backgroundColor: theme.primary, opacity: saving ? 0.6 : pressed ? 0.85 : 1 },
+        ]}>
+        <RNText style={[styles.submitText, { color: theme.onPrimary }]}>
+          {saving ? 'Enregistrement…' : submitLabel}
+        </RNText>
+      </Pressable>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 16, gap: 16 },
+  content: { padding: 16, gap: 16, paddingBottom: 32 },
+  error: { fontSize: 14, textAlign: 'center' },
+  submit: { paddingVertical: 16, borderRadius: Radius.md, alignItems: 'center' },
+  submitText: { fontSize: 17, fontWeight: '700' },
 });
