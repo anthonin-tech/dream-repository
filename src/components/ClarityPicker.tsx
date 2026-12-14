@@ -65,7 +65,14 @@ export function ClarityPicker({ value, onChange }: Props) {
 
           {/* Curseur en forme d'étoile (★ est un caractère de texte, pas un emoji) */}
           <Animated.View style={[styles.star, { left: Animated.subtract(position, STAR / 2) }]}>
-            <Text style={[styles.starGlyph, { color: theme.primary }]}>★</Text>
+            {/* Étoile blanche ; un léger contour violet la garde visible sur fond clair. */}
+            <Text
+              style={[
+                styles.starGlyph,
+                { color: '#FFFFFF', textShadowColor: theme.primary, textShadowRadius: 4 },
+              ]}>
+              ★
+            </Text>
           </Animated.View>
         </View>
       </View>
