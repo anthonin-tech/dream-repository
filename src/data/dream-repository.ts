@@ -11,7 +11,9 @@ import type { Dream, DreamInput, DreamType, Tag, Tone } from '@/types/dream';
 /** Critères de recherche ; un critère absent n'est pas filtré. */
 export type DreamFilters = {
   query?: string; // mots-clés : cherchés dans le récit, les personnages et les tags
-  // À compléter : filtres par type de rêve, par tonalité et par tag.
+  type?: DreamType; // un seul type de rêve
+  tone?: Tone; // une seule tonalité
+  tagId?: string; // rêves portant ce tag
 };
 
 /** Une ligne de la table `dreams`, avec ses tags agrégés en JSON. */
@@ -101,7 +103,20 @@ export async function searchDreams(db: SQLiteDatabase, filters: DreamFilters = {
     where.push('d.search_text LIKE ?');
     params.push(`%${word}%`);
   }
-  // À compléter : ajouter une condition par filtre (type, tonalité, tag).
+  if (filters.type) {
+    where.push('d.type = ?');
+    params.push(filters.type);
+  }
+  if (filters.tone) {
+    where.push('d.tone = ?');
+    params.push(filters.tone);
+  }
+  if (filters.tagId) {
+    // Sous-requête (et non un WHERE sur la jointure) : sinon les autres tags du rêve
+    // disparaîtraient de la liste agrégée.
+    where.push('d.id IN (SELECT dream_id FROM dream_tags WHERE tag_id = ?)');
+    params.push(filters.tagId);
+  }
 
   const sql = `${SELECT_DREAMS}
     ${where.length ? `WHERE ${where.join(' AND ')}` : ''}
@@ -112,7 +127,15 @@ export async function searchDreams(db: SQLiteDatabase, filters: DreamFilters = {
   return rows.map(rowToDream);
 }
 
-// À compléter : listTags(db) — les tags utilisés par au moins un rêve, triés par libellé.
+/** Les tags utilisés par au moins un rêve, triés par libellé. */
+export async function listTags(db: SQLiteDatabase): Promise<Tag[]> {
+  const tags = await db.getAllAsync<Tag>(
+    `SELECT DISTINCT t.id, t.label
+     FROM tags t
+     JOIN dream_tags dt ON dt.tag_id = t.id`,
+  );
+  return tags.sort((a, b) => a.label.localeCompare(b.label, 'fr'));
+}
 
 export async function getDream(db: SQLiteDatabase, id: string): Promise<Dream | null> {
   const row = await db.getFirstAsync<DreamRow>(`${SELECT_DREAMS} WHERE d.id = ? GROUP BY d.id`, id);
