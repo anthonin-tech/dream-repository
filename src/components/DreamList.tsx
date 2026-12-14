@@ -20,7 +20,8 @@ type Props = {
 /** Résumé affiché sous le récit : « 2 déc. 2026 · Lucide · #vol #ville » */
 function summary(dream: Dream): string {
   const tags = dream.tags.map((tag) => `#${tag.label}`).join(' ');
-  return `${formatDate(dream.dreamDate)} · ${DREAM_TYPE_LABELS[dream.type]} · ${tags}`;
+  const place = dream.location ? ` · ${dream.location}` : '';
+  return `${formatDate(dream.dreamDate)} · ${DREAM_TYPE_LABELS[dream.type]}${place} · ${tags}`;
 }
 
 export default function DreamList({ dreams, onPressDream, refreshing = false, onRefresh }: Props) {

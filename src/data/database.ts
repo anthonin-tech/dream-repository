@@ -50,8 +50,12 @@ export async function migrateDatabase(db: SQLiteDatabase): Promise<void> {
     version = 1;
   }
 
-  // Pour faire évoluer le schéma plus tard :
-  // if (version < 2) { await db.execAsync('ALTER TABLE dreams ADD COLUMN ...'); version = 2; }
+  // Version 2 : ajout du lieu du rêve. Les rêves déjà enregistrés sont conservés ;
+  // DEFAULT '' donne une valeur vide à leur nouvelle colonne.
+  if (version < 2) {
+    await db.execAsync(`ALTER TABLE dreams ADD COLUMN location TEXT NOT NULL DEFAULT ''`);
+    version = 2;
+  }
 
   await db.execAsync(`PRAGMA user_version = ${version}`);
 }
