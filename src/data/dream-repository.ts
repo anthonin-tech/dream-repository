@@ -1,13 +1,12 @@
 // src/data/dream-repository.ts
 // Toutes les opérations sur les rêves : création, lecture, modification,
 // suppression et recherche. Les écrans n'écrivent jamais de SQL eux-mêmes.
-// Fichier fourni partiellement : les parties « À compléter » sont à écrire.
 
 import { randomUUID } from 'expo-crypto';
 import type { SQLiteDatabase } from 'expo-sqlite';
 
-import { normalizeLabel } from '../lib/text';
-import type { Dream, DreamInput, DreamType, Tag, Tone } from '../types/dream';
+import { normalizeLabel } from '@/lib/text';
+import type { Dream, DreamInput, DreamType, Tag, Tone } from '@/types/dream';
 
 /** Critères de recherche ; un critère absent n'est pas filtré. */
 export type DreamFilters = {
