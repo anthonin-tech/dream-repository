@@ -8,7 +8,6 @@ import {
   Host,
   Picker,
   Row,
-  Slider,
   Text,
   TextInput,
   useNativeState,
@@ -16,6 +15,7 @@ import {
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text as RNText } from 'react-native';
 
+import { ClarityPicker } from '@/components/ClarityPicker';
 import { DateField } from '@/components/DateField';
 import { Section } from '@/components/Section';
 import { Radius } from '@/constants/theme';
@@ -142,18 +142,10 @@ export default function DreamForm({
               </Picker>
             </Row>
 
-            <Column spacing={4}>
-              <Text>{`Clarté : ${clarity} / 5`}</Text>
-              <Slider
-                value={clarity}
-                min={1}
-                max={5}
-                step={1}
-                onValueChange={(value) => setClarity(Math.round(value))}
-              />
-            </Column>
           </Column>
         </Host>
+        {/* La clarté est une étoile filante : composant React Native, hors du Host. */}
+        <ClarityPicker value={clarity} onChange={setClarity} />
       </Section>
 
       {/* 3. Les détails qui servent à retrouver le rêve */}
