@@ -1,5 +1,6 @@
 // src/hooks/use-theme-preference.ts
-// Préférence d'apparence choisie par l'utilisateur : suivre le téléphone, clair ou sombre.
+// Préférence d'apparence choisie par l'utilisateur : clair ou sombre.
+// Tant qu'aucun choix n'est enregistré, on part du mode actuel du téléphone.
 // - Elle est enregistrée dans kv-store (SQLite) : elle survit à la fermeture de l'application.
 // - Appearance.setColorScheme impose le mode à toute l'application : useColorScheme(),
 //   la navigation et les composants natifs suivent donc ce choix sans autre réglage.
@@ -9,23 +10,23 @@ import Storage from 'expo-sqlite/kv-store';
 import { useSyncExternalStore } from 'react';
 import { Appearance } from 'react-native';
 
-export type ThemePreference = 'system' | 'light' | 'dark';
+export type ThemePreference = 'light' | 'dark';
 
 const KEY = 'theme-preference';
 
 function readStored(): ThemePreference {
   try {
     const stored = Storage.getItemSync(KEY);
-    return stored === 'light' || stored === 'dark' ? stored : 'system';
+    if (stored === 'light' || stored === 'dark') return stored;
   } catch {
-    return 'system'; // stockage indisponible : on suit le téléphone
+    // stockage indisponible : on retombe sur le mode du téléphone
   }
+  return Appearance.getColorScheme() === 'dark' ? 'dark' : 'light';
 }
 
 function apply(preference: ThemePreference) {
   try {
-    // 'unspecified' = revenir au mode du téléphone
-    Appearance.setColorScheme(preference === 'system' ? 'unspecified' : preference);
+    Appearance.setColorScheme(preference);
   } catch (error) {
     console.error(error);
   }
@@ -53,5 +54,5 @@ function subscribe(listener: () => void) {
 
 /** Renvoie la préférence courante ; l'écran se met à jour quand elle change. */
 export function useThemePreference() {
-  return useSyncExternalStore(subscribe, () => current, () => 'system' as ThemePreference);
+  return useSyncExternalStore(subscribe, () => current, () => 'light' as ThemePreference);
 }

@@ -1,6 +1,6 @@
 // src/components/ThemeSettings.tsx
-// Bouton de réglage de l'apparence et fenêtre de choix : Automatique (suit le
-// téléphone), Clair ou Sombre. Le choix est enregistré par use-theme-preference.
+// Bouton de réglage de l'apparence et fenêtre de choix : Clair ou Sombre.
+// Le choix est enregistré par use-theme-preference.
 
 import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -10,7 +10,6 @@ import { type ThemePreference, setThemePreference, useThemePreference } from '@/
 import { useTheme } from '@/hooks/use-theme';
 
 const OPTIONS: { value: ThemePreference; label: string; hint: string }[] = [
-  { value: 'system', label: 'Automatique', hint: 'Suit le réglage du téléphone' },
   { value: 'light', label: 'Clair', hint: 'Fond lumineux' },
   { value: 'dark', label: 'Sombre', hint: 'Fond nuit, plus doux le soir' },
 ];
