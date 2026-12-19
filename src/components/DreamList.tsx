@@ -21,6 +21,8 @@ type Props = {
   /** Message affiché quand la liste est vide (ex. « Aucun résultat »). */
   emptyTitle?: string;
   emptyHint?: string;
+  /** Espace sous la dernière carte (barre d'onglets). */
+  bottomSpace?: number;
 };
 
 /** Cinq points dont `value` sont remplis : la clarté du rêve, de 1 à 5. */
@@ -110,6 +112,7 @@ export default function DreamList({
   onRefresh,
   emptyTitle = 'Aucun rêve pour le moment',
   emptyHint = 'Note ton premier rêve dans l’onglet « Nouveau rêve ».',
+  bottomSpace = 32,
 }: Props) {
   const theme = useTheme();
 
@@ -120,7 +123,7 @@ export default function DreamList({
       refreshing={refreshing}
       onRefresh={onRefresh}
       keyboardShouldPersistTaps="handled"
-      contentContainerStyle={styles.content}
+      contentContainerStyle={[styles.content, { paddingBottom: bottomSpace }]}
       ListEmptyComponent={
         <View style={styles.empty}>
           <Text style={[styles.emptyTitle, { color: theme.text }]}>{emptyTitle}</Text>
@@ -136,7 +139,7 @@ export default function DreamList({
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 16, paddingBottom: 32 },
+  content: { padding: 16 },
   separator: { height: 12 },
   card: { padding: 16, borderRadius: Radius.md, borderWidth: StyleSheet.hairlineWidth, gap: 10 },
   topRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },

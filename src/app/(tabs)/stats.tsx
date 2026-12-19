@@ -9,7 +9,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import BarChart from '@/components/BarChart';
 import { Screen } from '@/components/Screen';
-import { Radius, ToneColors, TypeColors } from '@/constants/theme';
+import { Radius, TAB_BAR_CLEARANCE, ToneColors, TypeColors } from '@/constants/theme';
 import { getStats, type Stats } from '@/data/stats-repository';
 import { useTheme } from '@/hooks/use-theme';
 import { DREAM_TYPE_LABELS, TONE_LABELS } from '@/types/dream';
@@ -74,7 +74,7 @@ export default function StatsScreen() {
 
   return (
     <Screen title="Statistiques" subtitle="Ce que tes rêves racontent">
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: TAB_BAR_CLEARANCE }]}>
         <View style={styles.tiles}>
           <Tile value={String(stats.total)} label={stats.total > 1 ? 'rêves' : 'rêve'} />
           <Tile value={String(lucid)} label="lucides" />
@@ -119,7 +119,7 @@ export default function StatsScreen() {
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 16, gap: 16, paddingBottom: 32 },
+  content: { padding: 16, gap: 16 },
   tiles: { flexDirection: 'row', gap: 12 },
   tile: {
     flex: 1,

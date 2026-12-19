@@ -35,6 +35,8 @@ import {
 type Props = {
   initialValue?: DreamInput;
   submitLabel?: string;
+  /** Espace sous le bouton : à augmenter quand une barre d'onglets recouvre le bas de l'écran. */
+  bottomSpace?: number;
   /** Appelé avec les données validées. Le formulaire attend la fin de l'enregistrement. */
   onSubmit: (input: DreamInput) => Promise<void>;
 };
@@ -42,6 +44,7 @@ type Props = {
 export default function DreamForm({
   initialValue = emptyDreamInput(),
   submitLabel = 'Enregistrer',
+  bottomSpace = 32,
   onSubmit,
 }: Props) {
   const theme = useTheme();
@@ -103,7 +106,9 @@ export default function DreamForm({
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+    <ScrollView
+      contentContainerStyle={[styles.content, { paddingBottom: bottomSpace }]}
+      keyboardShouldPersistTaps="handled">
       {/* 1. Le récit et sa date */}
       <Section title="Ton rêve" hint="Écris-le tant qu’il est frais : lieux, images, sensations.">
         <Host matchContents={{ vertical: true }} colorScheme={theme.scheme} style={{ width: '100%' }}>
@@ -198,7 +203,7 @@ export default function DreamForm({
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 16, gap: 16, paddingBottom: 32 },
+  content: { padding: 16, gap: 16 },
   error: { fontSize: 14, textAlign: 'center' },
   submit: { paddingVertical: 16, borderRadius: Radius.md, alignItems: 'center' },
   submitText: { fontSize: 17, fontWeight: '700' },

@@ -10,6 +10,7 @@ import DreamFilters from '@/components/DreamFilters';
 import DreamList from '@/components/DreamList';
 import { Screen } from '@/components/Screen';
 import { type DreamFilters as Filters, listTags, searchDreams } from '@/data/dream-repository';
+import { TAB_BAR_CLEARANCE } from '@/constants/theme';
 import type { Dream, Tag } from '@/types/dream';
 
 export default function JournalScreen() {
@@ -52,6 +53,7 @@ export default function JournalScreen() {
       <DreamFilters value={filters} onChange={setFilters} tags={tags} />
       <DreamList
         dreams={dreams}
+        bottomSpace={TAB_BAR_CLEARANCE}
         emptyTitle={hasFilters ? 'Aucun rêve ne correspond' : undefined}
         emptyHint={hasFilters ? 'Essaie d’autres mots-clés ou retire un filtre.' : undefined}
         onPressDream={(dream) => router.push({ pathname: '/dream/[id]', params: { id: dream.id } })}

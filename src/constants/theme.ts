@@ -49,4 +49,7 @@ export const ToneColors = {
 } as const;
 
 export const Spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24 } as const;
+/** Espace laissé en bas des écrans à onglets pour que la barre d'onglets ne cache pas le contenu. */
+export const TAB_BAR_CLEARANCE = 120;
+
 export const Radius = { sm: 10, md: 16, pill: 999 } as const;
