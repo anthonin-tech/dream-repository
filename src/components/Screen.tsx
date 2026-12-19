@@ -8,7 +8,9 @@ import type { ReactNode } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Logo } from '@/components/Logo';
 import { StarField } from '@/components/StarField';
+import { ThemeSettings } from '@/components/ThemeSettings';
 import { useTheme } from '@/hooks/use-theme';
 
 type Props = {
@@ -33,6 +35,15 @@ export function Screen({ children, title, subtitle }: Props) {
       <StarField />
       {title ? (
         <View style={styles.header}>
+          {/* Barre du haut : logo et nom de l'app à gauche, réglage de l'apparence à droite */}
+          <View style={styles.topBar}>
+            <View style={styles.brand}>
+              <Logo />
+              <Text style={[styles.brandName, { color: theme.text }]}>Journal de rêves</Text>
+            </View>
+            <ThemeSettings />
+          </View>
+
           <Text accessibilityRole="header" style={[styles.title, { color: theme.text }]}>
             {title}
           </Text>
@@ -48,6 +59,9 @@ export function Screen({ children, title, subtitle }: Props) {
 
 const styles = StyleSheet.create({
   header: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 4, gap: 2 },
+  topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  brandName: { fontSize: 16, fontWeight: '600' },
   title: { fontSize: 30, fontWeight: '700', letterSpacing: -0.5 },
   subtitle: { fontSize: 15 },
 });
