@@ -33,7 +33,11 @@ export default function RootLayout() {
       <ThemeProvider value={navigationTheme}>
         <Stack>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="dream/[id]" options={{ title: 'Modifier le rêve' }} />
+          {/* headerBackTitle : texte du bouton de retour (sinon iOS affiche « (tabs) ») */}
+          <Stack.Screen
+            name="dream/[id]"
+            options={{ title: 'Modifier le rêve', headerBackTitle: 'Retour' }}
+          />
         </Stack>
       </ThemeProvider>
     </SQLiteProvider>
