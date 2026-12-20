@@ -179,7 +179,7 @@ Nouvel onglet alimenté par `stats-repository.ts` (requêtes `GROUP BY` et `COUN
 
 ## 4. Captures d'écran
 
-Captures prises sur iPhone avec Expo Go, en mode sombre.
+Captures prises sur iPhone avec Expo Go. Le mode sombre est utilisé pour la plupart des écrans ; le mode clair est montré à la fin de cette section.
 
 ### Nouveau rêve
 
@@ -195,6 +195,12 @@ Chaque rêve est une carte : type, tonalité, date, récit, lieu (champ ajouté 
 
 ![Journal](docs/captures/journal.png)
 
+### Recherche et filtres
+
+Le bouton « Filtres » déplie trois sélecteurs (type, tonalité, tag), chacun avec l'option « Tous ». Le sélecteur de tag ne propose que les tags utilisés par au moins un rêve.
+
+![Filtres du Journal](docs/captures/filtres.png)
+
 ### Modification et suppression
 
 Le même formulaire, pré-rempli, avec le bouton « Enregistrer les modifications » et le bouton « Supprimer ce rêve » (qui demande une confirmation).
@@ -203,11 +209,21 @@ Le même formulaire, pré-rempli, avec le bouton « Enregistrer les modification
 | --- | --- |
 | ![Modification d'un rêve](docs/captures/modification.png) | ![Bas de l'écran de modification](docs/captures/modification-bas.png) |
 
+La suppression demande toujours une confirmation avant d'effacer définitivement le rêve.
+
+![Confirmation de suppression](docs/captures/suppression.png)
+
 ### Statistiques (bonus)
 
 Chiffres clés, répartition par type et par tonalité, tags les plus fréquents et rêves lucides par mois.
 
 ![Statistiques](docs/captures/statistiques.png)
+
+### Mode clair
+
+L'apparence se choisit avec le bouton rond en haut à droite des onglets (clair ou sombre). Le fond étoilé, les cartes et le curseur de clarté s'adaptent au thème.
+
+![Formulaire en mode clair](docs/captures/mode-clair.png)
 
 ---
 
