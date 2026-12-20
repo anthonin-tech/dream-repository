@@ -223,7 +223,9 @@ Chiffres clés, répartition par type et par tonalité, tags les plus fréquents
 
 L'apparence se choisit avec le bouton rond en haut à droite des onglets (clair ou sombre). Le fond étoilé, les cartes et le curseur de clarté s'adaptent au thème.
 
-![Formulaire en mode clair](docs/captures/mode-clair.png)
+| Formulaire | Journal | Statistiques |
+| --- | --- | --- |
+| ![Formulaire en mode clair](docs/captures/mode-clair.png) | ![Journal en mode clair](docs/captures/journal-clair.png) | ![Statistiques en mode clair](docs/captures/statistiques-clair.png) |
 
 ---
 
