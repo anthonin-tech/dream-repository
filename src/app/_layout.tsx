@@ -3,10 +3,10 @@
 
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { SQLiteProvider } from 'expo-sqlite';
-import { useColorScheme } from 'react-native';
 
 import { DATABASE_NAME, migrateDatabase } from '@/data/database';
 import '@/hooks/use-theme-preference'; // applique le thème choisi dès le démarrage
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useTheme } from '@/hooks/use-theme';
 
 export default function RootLayout() {

@@ -25,10 +25,13 @@ function readStored(): ThemePreference {
 }
 
 function apply(preference: ThemePreference) {
+  // Sur le web (react-native-web), Appearance n'a pas de setColorScheme : l'app
+  // lit alors directement la préférence (voir use-color-scheme.ts).
+  if (typeof Appearance.setColorScheme !== 'function') return;
   try {
     Appearance.setColorScheme(preference);
   } catch (error) {
-    console.error(error);
+    console.warn('Impossible d’appliquer le thème au système :', error);
   }
 }
 
