@@ -71,14 +71,15 @@ export function StarField() {
   const slow = useLoop(2600);
   const fast = useLoop(1700);
 
-  // Mode sombre : étoiles blanches. Mode clair : étoiles violettes, plus discrètes.
+  // Mode sombre : étoiles blanches. Mode clair : étoiles violettes, un peu plus
+  // grosses pour bien se voir sur le fond clair.
   const color = theme.scheme === 'dark' ? '#FFFFFF' : theme.primary;
-  const strength = theme.scheme === 'dark' ? 1 : 0.45;
+  const sizeScale = theme.scheme === 'dark' ? 1 : 1.5;
 
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       {STARS.map((star, index) => {
-        const base = star.opacity * strength;
+        const base = star.opacity;
         const animated = star.twinkle === 0 ? null : star.twinkle === 1 ? slow : fast;
 
         return (
@@ -88,9 +89,9 @@ export function StarField() {
               position: 'absolute',
               left: `${star.left}%`,
               top: `${star.top}%`,
-              width: star.size,
-              height: star.size,
-              borderRadius: star.size / 2,
+              width: star.size * sizeScale,
+              height: star.size * sizeScale,
+              borderRadius: (star.size * sizeScale) / 2,
               backgroundColor: color,
               opacity: animated
                 ? animated.interpolate({ inputRange: [0, 1], outputRange: [base, base * 0.25] })
