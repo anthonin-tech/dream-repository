@@ -107,6 +107,8 @@ export default function DreamForm({
 
   return (
     <ScrollView
+      // iOS : décale le contenu sous la barre d'en-tête (écran de modification) au lieu de passer dessous
+      contentInsetAdjustmentBehavior="automatic"
       contentContainerStyle={[styles.content, { paddingBottom: bottomSpace }]}
       keyboardShouldPersistTaps="handled">
       {/* 1. Le récit et sa date */}
