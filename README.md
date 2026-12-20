@@ -179,23 +179,35 @@ Nouvel onglet alimenté par `stats-repository.ts` (requêtes `GROUP BY` et `COUN
 
 ## 4. Captures d'écran
 
-Les captures sont à placer dans `docs/captures/` (noms ci-dessous), puis ce paragraphe est remplacé par les images.
+Captures prises sur iPhone avec Expo Go, en mode sombre.
 
-| Écran | Fichier attendu |
+### Nouveau rêve
+
+Le formulaire est découpé en trois cartes (« Ton rêve », « Ressenti », « Détails »). Le curseur de clarté est une étoile.
+
+| Début du formulaire | Détails et bouton d'enregistrement |
 | --- | --- |
-| Formulaire « Nouveau rêve » | `docs/captures/formulaire.png` |
-| Journal | `docs/captures/journal.png` |
-| Recherche et filtres | `docs/captures/filtres.png` |
-| Modification d'un rêve | `docs/captures/modification.png` |
-| Confirmation de suppression | `docs/captures/suppression.png` |
-| Statistiques (bonus) | `docs/captures/statistiques.png` |
-| Mode clair et mode sombre | `docs/captures/mode-clair.png`, `docs/captures/mode-sombre.png` |
+| ![Formulaire de saisie](docs/captures/formulaire.png) | ![Détails du formulaire](docs/captures/formulaire-details.png) |
 
-Exemple d'intégration :
+### Journal
 
-```markdown
+Chaque rêve est une carte : type, tonalité, date, récit, lieu (champ ajouté par la migration v2), tags et clarté. Le champ de recherche et le bouton « Filtres » sont au-dessus de la liste.
+
 ![Journal](docs/captures/journal.png)
-```
+
+### Modification et suppression
+
+Le même formulaire, pré-rempli, avec le bouton « Enregistrer les modifications » et le bouton « Supprimer ce rêve » (qui demande une confirmation).
+
+| Haut de l'écran | Bas de l'écran |
+| --- | --- |
+| ![Modification d'un rêve](docs/captures/modification.png) | ![Bas de l'écran de modification](docs/captures/modification-bas.png) |
+
+### Statistiques (bonus)
+
+Chiffres clés, répartition par type et par tonalité, tags les plus fréquents et rêves lucides par mois.
+
+![Statistiques](docs/captures/statistiques.png)
 
 ---
 
