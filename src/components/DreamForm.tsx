@@ -113,7 +113,7 @@ export default function DreamForm({
       keyboardShouldPersistTaps="handled">
       {/* 1. Le récit et sa date */}
       <Section title="Ton rêve" hint="Écris-le tant qu’il est frais : lieux, images, sensations.">
-        <Host matchContents={{ vertical: true }} colorScheme={theme.scheme} style={{ width: '100%' }}>
+        <Host matchContents={{ vertical: true }} colorScheme={theme.scheme} seedColor={theme.primary} style={{ width: '100%' }}>
           <TextInput
             value={text}
             placeholder="Je me trouvais dans…"
@@ -129,7 +129,7 @@ export default function DreamForm({
 
       {/* 2. Le ressenti */}
       <Section title="Ressenti">
-        <Host matchContents={{ vertical: true }} colorScheme={theme.scheme} style={{ width: '100%' }}>
+        <Host matchContents={{ vertical: true }} colorScheme={theme.scheme} seedColor={theme.primary} style={{ width: '100%' }}>
           <Column spacing={16} style={{ width: '100%' }}>
             <Row alignment="center" spacing={12}>
               <Text>Type</Text>
@@ -157,7 +157,7 @@ export default function DreamForm({
 
       {/* 3. Les détails qui servent à retrouver le rêve */}
       <Section title="Détails" hint="Les tags permettent de retrouver ce rêve et de repérer des motifs.">
-        <Host matchContents={{ vertical: true }} colorScheme={theme.scheme} style={{ width: '100%' }}>
+        <Host matchContents={{ vertical: true }} colorScheme={theme.scheme} seedColor={theme.primary} style={{ width: '100%' }}>
           <Column spacing={12} style={{ width: '100%' }}>
             <TextInput
               value={characters}

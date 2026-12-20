@@ -42,7 +42,7 @@ export default function DreamFilters({ value, onChange, tags }: Props) {
 
   return (
     <View style={[styles.card, { backgroundColor: theme.card, borderColor: theme.border }]}>
-      <Host matchContents={{ vertical: true }} colorScheme={theme.scheme} style={{ width: '100%' }}>
+      <Host matchContents={{ vertical: true }} colorScheme={theme.scheme} seedColor={theme.primary} style={{ width: '100%' }}>
         {/* Chaque frappe met à jour les filtres : le Journal relance alors la recherche. */}
         <TextInput
           value={query}
@@ -71,7 +71,7 @@ export default function DreamFilters({ value, onChange, tags }: Props) {
       </Pressable>
 
       {open && (
-        <Host matchContents={{ vertical: true }} colorScheme={theme.scheme} style={{ width: '100%' }}>
+        <Host matchContents={{ vertical: true }} colorScheme={theme.scheme} seedColor={theme.primary} style={{ width: '100%' }}>
           <Column spacing={8} style={{ width: '100%' }}>
             <Row alignment="center" spacing={12}>
               <UIText>Type</UIText>
